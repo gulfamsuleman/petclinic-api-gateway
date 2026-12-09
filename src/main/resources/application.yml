@@ -1,0 +1,85 @@
+spring:
+  application:
+    name: api-gateway
+  jackson:
+    deserialization:
+      fail-on-unknown-properties: true
+  cloud:
+    config:
+      enabled: false
+    loadbalancer:
+      enabled: false
+    gateway:
+      server:
+        webflux:
+          default-filters:
+            - name: CircuitBreaker
+              args:
+                name: defaultCircuitBreaker
+                fallbackUri: forward:/fallback
+            - name: Retry
+              args:
+                retries: 1
+                statuses: SERVICE_UNAVAILABLE
+                methods: POST
+          routes:
+            - id: visits-service
+              uri: http://localhost:8082
+              predicates:
+                - Path=/api/visit/**
+              filters:
+                - StripPrefix=2
+            - id: customers-service
+              uri: http://localhost:8081
+              predicates:
+                - Path=/api/customer/**
+              filters:
+                - StripPrefix=2
+  boot:
+    admin:
+      client:
+        enabled: false
+  reactor:
+    context-propagation: auto
+  messages:
+    basename: messages/messages
+
+server:
+  port: 8080
+  compression:
+    enabled: true
+    mime-types: application/json,text/css,application/javascript
+    min-response-size: 2048
+
+eureka:
+  client:
+    enabled: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  tracing:
+    sampling:
+      probability: 0.0
+
+logging.level.org.springframework: INFO
+
+---
+spring:
+  config:
+    activate:
+      on-profile: kubernetes
+  cloud:
+    config:
+      enabled: false
+  boot:
+    admin:
+      client:
+        enabled: true
+        auto-deregistration: true
+
+eureka:
+  client:
+    enabled: false
