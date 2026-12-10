@@ -38,7 +38,7 @@ class ApiGatewayControllerTest {
     @Test
     void getOwnerDetails_withAvailableVisitsService() {
         PetDetails cat = PetDetails.PetDetailsBuilder.aPetDetails()
-            .id(20)
+            .id(20L)
             .name("Garfield")
             .visits(new ArrayList<>())
             .build();
@@ -49,7 +49,7 @@ class ApiGatewayControllerTest {
             .when(customersServiceClient.getOwner(1))
             .thenReturn(Mono.just(owner));
 
-        VisitDetails visit = new VisitDetails(300, cat.id(), null, "First visit");
+        VisitDetails visit = new VisitDetails(300, Long.valueOf(cat.id()), null, "First visit");
         Visits visits = new Visits(List.of(visit));
         Mockito
             .when(visitsServiceClient.getVisitsForPets(Collections.singletonList(cat.id())))
@@ -70,7 +70,7 @@ class ApiGatewayControllerTest {
     @Test
     void getOwnerDetails_withServiceError() {
         PetDetails cat = PetDetails.PetDetailsBuilder.aPetDetails()
-            .id(20)
+            .id(20L)
             .name("Garfield")
             .visits(new ArrayList<>())
             .build();

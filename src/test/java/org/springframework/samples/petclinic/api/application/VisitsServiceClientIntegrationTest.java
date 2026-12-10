@@ -17,7 +17,7 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 class VisitsServiceClientIntegrationTest {
 
-    private static final Integer PET_ID = 1;
+    private static final long PET_ID = 1L;
 
     private VisitsServiceClient visitsServiceClient;
 
@@ -39,13 +39,13 @@ class VisitsServiceClientIntegrationTest {
     void getVisitsForPets_withAvailableVisitsService() {
         prepareResponse();
 
-        Mono<Visits> visits = visitsServiceClient.getVisitsForPets(Collections.singletonList(1));
+        Mono<Visits> visits = visitsServiceClient.getVisitsForPets(Collections.singletonList(PET_ID));
 
         assertVisitDescriptionEquals(visits.block(), PET_ID,"test visit");
     }
 
 
-    private void assertVisitDescriptionEquals(Visits visits, int petId, String description) {
+    private void assertVisitDescriptionEquals(Visits visits, long petId, String description) {
         assertEquals(1, visits.items().size());
         assertNotNull(visits.items().get(0));
         assertEquals(petId, visits.items().get(0).petId());

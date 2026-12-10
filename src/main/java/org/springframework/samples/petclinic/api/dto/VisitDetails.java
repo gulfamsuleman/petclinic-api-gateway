@@ -20,7 +20,7 @@ package org.springframework.samples.petclinic.api.dto;
  */
 public record VisitDetails (
     Integer id,
-    Integer petId,
+    Long petId,
     String date,
     String description) {
 }

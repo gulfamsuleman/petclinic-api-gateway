@@ -32,7 +32,7 @@ public record OwnerDetails(
     List<PetDetails> pets) {
 
     @JsonIgnore
-    public List<Integer> getPetIds() {
+    public List<Long> getPetIds() {
         return pets.stream()
             .map(PetDetails::id)
             .toList();

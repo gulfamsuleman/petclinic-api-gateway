@@ -23,7 +23,7 @@ import java.util.List;
  * @author Maciej Szarlinski
  */
 public record PetDetails(
-    int id,
+    long id,
     String name,
     String birthDate,
     PetType type,
@@ -36,7 +36,7 @@ public record PetDetails(
     }
 
     public static final class PetDetailsBuilder {
-        private int id;
+        private long id;
         private String name;
         private String birthDate;
         private PetType type;
@@ -49,7 +49,7 @@ public record PetDetails(
             return new PetDetailsBuilder();
         }
 
-        public PetDetailsBuilder id(int id) {
+        public PetDetailsBuilder id(long id) {
             this.id = id;
             return this;
         }

@@ -39,7 +39,7 @@ public class VisitsServiceClient {
         this.webClientBuilder = webClientBuilder;
     }
 
-    public Mono<Visits> getVisitsForPets(final List<Integer> petIds) {
+    public Mono<Visits> getVisitsForPets(final List<Long> petIds) {
         return webClientBuilder.build()
             .get()
             .uri(hostname + "pets/visits?petId={petId}", joinIds(petIds))
@@ -47,7 +47,7 @@ public class VisitsServiceClient {
             .bodyToMono(Visits.class);
     }
 
-    private String joinIds(List<Integer> petIds) {
+    private String joinIds(List<Long> petIds) {
         return petIds.stream().map(Object::toString).collect(joining(","));
     }
 
